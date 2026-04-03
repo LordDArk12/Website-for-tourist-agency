@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Tours</title>
+
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Globe.gl (Three.js is usually bundled or required, but CDN links for globe.gl standalone) -->
+    <script src="https://unpkg.com/globe.gl"></script>
+
+    <!-- EmailJS -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <!-- Fixed Navbar -->
+    <header id="header" class="navbar">
+        <div class="container">
+            <a href="#home" class="logo">Logo</a>
+            <nav class="nav-links">
+                <a href="#home" data-i18n="nav_home">Главная</a>
+                <a href="#stats" data-i18n="nav_about">О нас</a>
+                <a href="#destinations" data-i18n="nav_dest">Направления</a>
+                <a href="#tours" data-i18n="nav_tours">Туры</a>
+                <a href="#hot" data-i18n="nav_hot">Горящие туры</a>
+                <a href="#reviews" data-i18n="nav_reviews">Отзывы</a>
+                <a href="#faq" data-i18n="nav_faq">FAQ</a>
+                <a href="#booking" data-i18n="nav_booking">Бронирование</a>
+                <a href="#contacts" data-i18n="nav_contacts">Контакты</a>
+                <div class="lang-switcher">
+                    <button class="lang-btn active" data-lang="ru">RU</button>
+                    <button class="lang-btn" data-lang="kk">KK</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+            </nav>
+            <button class="burger-menu" aria-label="Toggle menu">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. Hero -->
+        <section id="home" class="hero-section">
+            <div class="container reveal">
+                <h1 class="hero-title" data-i18n="hero_title">Открой мир с нами</h1>
+                <p class="hero-subtitle" data-i18n="hero_subtitle">Лучшие туры по самым выгодным ценам</p>
+                <a href="#tours" class="btn-book" data-i18n="btn_pick">Подобрать тур</a>
+            </div>
+        </section>
+
+        <!-- 2. Counters (Счётчики) -->
+        <section id="stats" class="stats-section">
+            <div class="container reveal">
+                <div
+                    style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: var(--space-4); text-align: center;">
+                    <div>
+                        <div style="font-size: var(--text-2xl); font-weight: 700; color: var(--color-primary);"><span
+                                class="counter" data-target="1500">0</span>+</div>
+                        <div style="font-size: var(--text-sm); color: var(--color-text-muted);" data-i18n="stats_happy">Счастливых клиентов</div>
+                    </div>
+                    <div>
+                        <div style="font-size: var(--text-2xl); font-weight: 700; color: var(--color-primary);"><span
+                                class="counter" data-target="50">0</span>+</div>
+                        <div style="font-size: var(--text-sm); color: var(--color-text-muted);" data-i18n="stats_countries">Стран мира</div>
+                    </div>
+                    <div>
+                        <div style="font-size: var(--text-2xl); font-weight: 700; color: var(--color-primary);"><span
+                                class="counter" data-target="10">0</span>+</div>
+                        <div style="font-size: var(--text-sm); color: var(--color-text-muted);" data-i18n="stats_years">Лет опыта</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Globe (Глобус) -->
+        <section id="destinations" class="globe-section">
+            <div id="globe-container"></div>
+            <!-- Заглушка для контента поверх/сбоку глобуса -->
+        </section>
+
+        <!-- 4. Tour Catalog (Каталог туров) -->
+        <section id="tours" class="tours-section">
+            <div class="container">
+                <h2 class="section-title reveal" data-i18n="tours_title">Каталог туров</h2>
+                <div class="tours-grid" id="tours-container">
+                    <!-- Сюда вставляются туры -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Hot Tours (Горящие туры) -->
+        <section id="hot" class="hot-tours-section">
+            <div class="container reveal">
+                <h2 class="section-title" style="color: #fff;" data-i18n="hot_tours_title">Горящие туры</h2>
+                <div class="tours-grid" id="hot-tours-container" style="margin-bottom: var(--space-4);">
+                    <!-- Заглушка для Горящих туров (Таймер) -->
+                </div>
+                <div id="hot-tour-timer"
+                    style="display: flex; justify-content: center; align-items: center; gap: var(--space-3); flex-wrap: wrap;">
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Reviews (Отзывы) -->
+        <section id="reviews" class="reviews-section">
+            <div class="container reveal">
+                <h2 class="section-title" data-i18n="reviews_title">Отзывы клиентов</h2>
+                <div class="reviews-carousel" id="reviews-container">
+                    <!-- Заглушка для Отзывов -->
+                </div>
+                <div class="carousel-arrows">
+                    <button class="carousel-arrow" id="review-prev" aria-label="Previous">
+                        <i data-lucide="chevron-left"></i>
+                    </button>
+                    <button class="carousel-arrow" id="review-next" aria-label="Next">
+                        <i data-lucide="chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. FAQ -->
+        <section id="faq" class="faq-section">
+            <div class="container reveal">
+                <h2 class="section-title" data-i18n="faq_title">Часто задаваемые вопросы</h2>
+                <div class="faq-list" id="faq-container">
+                    <!-- Заглушка для Аккордеона FAQ -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Booking (Бронирование) -->
+        <section id="booking" class="booking-section">
+            <div class="container reveal">
+                <h2 class="section-title" data-i18n="booking_title">Оставить заявку</h2>
+                <form id="booking-form" class="booking-form">
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="form_name">Ваше имя</label>
+                        <input type="text" name="user_name" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="form_phone">Телефон</label>
+                        <input type="tel" name="user_phone" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="form_email">Email</label>
+                        <input type="email" name="user_email" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="form_tour">Тур</label>
+                        <select name="tour" class="form-input tour-dropdown" required>
+                            <option value="" disabled selected data-i18n="form_option">Ожидание списка туров...</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-book" data-i18n="form_btn">Буду ждать звонка</button>
+                    <div id="form-msg" class="form-message"></div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- 9. Contacts & Footer -->
+    <footer id="contacts" class="footer">
+        <div class="container reveal">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4 class="agency-name">Travel Tours</h4>
+                    <p style="color: #9CA3AF;">Ваше лучшее путешествие начинается здесь.</p>
+                </div>
+                <div class="footer-col">
+                    <h4 data-i18n="contacts_title">Контакты</h4>
+                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+                        <i data-lucide="phone" style="width: 16px;"></i> <a href="#" class="agency-phone"></a>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+                        <i data-lucide="mail" style="width: 16px;"></i> <a href="#" class="agency-email"></a>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <i data-lucide="map-pin" style="width: 16px;"></i> <span class="agency-address"></span>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4 data-i18n="quick_links">Быстрые ссылки</h4>
+                    <div style="display:flex; flex-direction: column; gap: 8px;">
+                        <a href="#tours" data-i18n="nav_tours">Каталог</a>
+                        <a href="#hot" data-i18n="nav_hot">Горящие туры</a>
+                        <a href="#booking" data-i18n="nav_booking">Бронирование</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp button placeholder -->
+    <a href="#" class="floating-whatsapp" target="_blank" aria-label="WhatsApp" style="display: none;">
+        <i data-lucide="message-circle"></i>
+    </a>
+
+    <!-- Main Logic -->
+    <script src="main.js"></script>
+    <script>
+        // Инициализация иконок Lucide после их загрузки
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
